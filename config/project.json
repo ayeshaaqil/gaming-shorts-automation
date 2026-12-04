@@ -1,0 +1,38 @@
+{
+  "project_name": "Gaming Shorts Automation",
+  "timezone": "Asia/Karachi",
+  "schedule_hours": 12,
+  "platforms": ["youtube_shorts", "instagram_reels", "facebook_reels"],
+  "video": {
+    "aspect_ratio": "9:16",
+    "duration_seconds_min": 15,
+    "duration_seconds_max": 30,
+    "voiceover_language": "English",
+    "captions": "dynamic_gaming_style",
+    "unique_thumbnail_per_clip": true
+  },
+  "content": {
+    "trend_sources": ["youtube_trends", "google_trends", "social_trends"],
+    "highlight_detection": true,
+    "ai_generated_metadata": true,
+    "ai_quality_check_required": true,
+    "rights_evidence_required": true,
+    "commercial_reuse_required": true,
+    "reject_unclear_licenses": true
+  },
+  "operations": {
+    "dashboard": "monday.com",
+    "notifications": "gmail",
+    "automatic_retry": true,
+    "cloud_only_media_storage": true,
+    "local_media_storage": false
+  },
+  "publishing": {
+    "enabled": false,
+    "reason": "Awaiting OAuth credentials, verified source rights, and successful test upload."
+  },
+  "budget": {
+    "target": "free_only",
+    "allow_paid_services_without_approval": false
+  }
+}
