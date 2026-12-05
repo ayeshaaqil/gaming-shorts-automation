@@ -24,6 +24,19 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Validate source rights registry
         run: python src/rights_gate.py
+      - name: Collect gaming trend candidates (research only)
+        env:
+          YOUTUBE_DATA_API_KEY: ${{ secrets.YOUTUBE_DATA_API_KEY }}
+        run: python src/trend_discovery.py
+      - name: Run safe pipeline guard
+        run: python src/pipeline.py
+      - name: Upload trend research artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: trend-candidates-${{ github.run_id }}
+          path: artifacts/trend_candidates.json
+          if-no-files-found: warn
+          retention-days: 7
       - name: Validate project configuration
         env:
           PUBLISHING_ENABLED: ${{ vars.PUBLISHING_ENABLED }}
@@ -44,13 +57,3 @@ jobs:
           WORKFLOW_STATUS: ${{ job.status }}
           WORKFLOW_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python src/monday_notify.py
-      - name: Send Gmail notification
-        if: always()
-        env:
-          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
-          WORKFLOW_STATUS: ${{ job.status }}
-          WORKFLOW_EVENT: ${{ github.event_name }}
-          WORKFLOW_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: python src/gmail_notify.py
