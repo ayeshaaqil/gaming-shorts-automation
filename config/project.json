@@ -2,7 +2,11 @@
   "project_name": "Gaming Shorts Automation",
   "timezone": "Asia/Karachi",
   "schedule_hours": 12,
-  "platforms": ["youtube_shorts", "instagram_reels", "facebook_reels"],
+  "platforms": [
+    "youtube_shorts",
+    "instagram_reels",
+    "facebook_reels"
+  ],
   "video": {
     "aspect_ratio": "9:16",
     "duration_seconds_min": 15,
@@ -12,7 +16,11 @@
     "unique_thumbnail_per_clip": true
   },
   "content": {
-    "trend_sources": ["youtube_trends", "google_trends", "social_trends"],
+    "trend_sources": [
+      "youtube_trends",
+      "google_trends",
+      "social_trends"
+    ],
     "highlight_detection": true,
     "ai_generated_metadata": true,
     "ai_quality_check_required": true,
@@ -22,7 +30,7 @@
   },
   "operations": {
     "dashboard": "monday.com",
-    "notifications": "gmail",
+    "notifications": "monday.com",
     "automatic_retry": true,
     "cloud_only_media_storage": true,
     "local_media_storage": false
