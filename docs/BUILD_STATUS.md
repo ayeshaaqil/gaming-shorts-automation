@@ -1,38 +1,44 @@
-# Build status and next gates
+# Build status
 
 ## Implemented
-- Confirmed project settings and safe publishing defaults.
-- Scheduled/manual GitHub Actions check every 12 hours.
-- Monday.com status updates (requires MONDAY_API_TOKEN GitHub secret).
-- Fail-closed gameplay rights registry at config/source_registry.json.
-- Rights gate requires HTTPS source and evidence links, explicit commercial-use and derivative-editing permission, human verification, and cleared embedded audio.
-- Rejects non-commercial and no-derivatives Creative Commons license identifiers.
-- Automated tests cover empty-registry safe behavior and rejection of a non-commercial license.
-- Workflow runs tests and rights gate before its status notification.
+- Project configuration and safe publishing defaults.
+- GitHub Actions workflow on a 12-hour schedule plus manual dispatch.
+- Monday.com status notification step.
+- Rights registry and fail-closed validator.
+- Tests for empty registry, blocked non-commercial rights and safe publishing defaults.
+- Google Trends RSS gaming-keyword trend collector.
+- Optional YouTube Data API most-popular gaming category collector (requires YOUTUBE_DATA_API_KEY).
+- Research-only pipeline guard.
+- Trend JSON artifact retention for 7 days.
+- Architecture and safety-gate documentation.
 
-## Still not implemented
-- Live trend discovery from YouTube, Google Trends and social platforms.
-- Automated source discovery and independent verification of rights evidence.
-- Gameplay downloading, highlight detection and clip rendering.
-- English TTS, dynamic captions, thumbnails and metadata generation.
-- Cloud object storage and media lifecycle.
-- Platform OAuth and upload adapters for YouTube, Instagram and Facebook.
-- Retry queue and full end-to-end monitoring.
+## Not yet operational
+- Broad social trend collection from official social platform sources.
+- Source discovery and independent verification of commercial reuse / derivative rights.
+- Cloud media storage and licensed-footage ingest.
+- Automated highlight detection and 15–30 second clip extraction.
+- 9:16 editing/rendering, English TTS, dynamic captions, unique thumbnails and metadata.
+- YouTube, Instagram and Facebook OAuth/upload adapters.
+- Retry queue, duplicate detection, full quality-control pipeline and end-to-end monitoring.
+- Working Monday dashboard automation beyond status notifications.
+
+## Latest verification
+Workflow run: https://github.com/ayeshaaqil/gaming-shorts-automation/actions/runs/47529102385
+At last inspection, rights tests, rights registry, trend collection, pipeline guard, artifact upload and configuration validation had completed successfully. Monday notification/post-job cleanup was still running; do not treat the overall run as complete until GitHub reports a final conclusion.
 
 ## Rights rule
-A trending or publicly viewable video is not automatically reusable. A source is not approved just because a URL is present. A human must verify the license/permission and every embedded asset before adding a record. The code validates declarations; it cannot prove that a rights claim is authentic.
+A trending or publicly viewable video is not automatically reusable. Human verification of the actual license/permission and every embedded asset is required. The validator checks declarations; it cannot prove evidence authenticity or legal sufficiency.
 
 ## Before live publishing
-- Verify commercial reuse and derivative-editing rights for every source asset.
-- Check embedded music and third-party assets.
+- Verify commercial reuse, derivatives and redistribution rights for every source asset.
+- Clear embedded music, overlays and third-party assets.
 - Authorize each platform through official OAuth.
-- Verify current API permissions and account eligibility.
-- Run a private/unlisted end-to-end test.
-- Confirm output quality and platform requirements.
+- Verify API permissions and account eligibility.
+- Run a private/unlisted end-to-end test and inspect quality.
 - Only then consider enabling public publishing.
 
 ## Free-tier constraint
-This scaffold does not prove that the full pipeline can run indefinitely for free. Cloud rendering, AI highlight analysis, voice generation, storage and API use may exceed free quotas or require billing. No paid service should be enabled without explicit approval.
+This project targets free services, but full-time cloud rendering, AI highlight analysis, TTS, storage and platform API use cannot be guaranteed free indefinitely. No paid service should be enabled without explicit approval.
 
 ## Notifications
-Monday.com is the selected notification channel. Gmail SMTP is optional and is not required; do not enable it unless the user later chooses it.
+Monday.com is the selected notification channel. Gmail SMTP is not part of the workflow.
