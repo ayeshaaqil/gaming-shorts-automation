@@ -69,10 +69,14 @@ def render(source: Path, start: float, duration: float, narration: str,
     thumbnail_file = output_dir / "thumbnail.jpg"
 
     asyncio.run(synthesize_voice(narration, voice_file, voice))
-    # Center-crop to vertical. Source is never altered; only the staged copy is rendered.
+    write_srt(narration, duration, captions_file)
+    # Center-crop to vertical and burn readable captions into the video.
     video_filter = (
         "scale=1080:1920:force_original_aspect_ratio=increase,"
-        "crop=1080:1920,setsar=1"
+        "crop=1080:1920,setsar=1,"
+        f"subtitles={captions_file}:force_style='FontName=DejaVu Sans,FontSize=20,"
+        "PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,"
+        "Outline=3,Alignment=2,MarginV=180'"
     )
     run_ffmpeg([
         "-ss", str(start), "-i", str(source), "-i", str(voice_file),
@@ -81,7 +85,6 @@ def render(source: Path, start: float, duration: float, narration: str,
         "-preset", "veryfast", "-crf", "23", "-c:a", "aac",
         "-b:a", "160k", "-shortest", str(video_file),
     ])
-    write_srt(narration, duration, captions_file)
     run_ffmpeg([
         "-ss", str(start + duration / 2), "-i", str(source),
         "-frames:v", "1", "-vf", video_filter, "-q:v", "3",
