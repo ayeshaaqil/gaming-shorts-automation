@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "description": "Add candidate gameplay sources only after checking the source's actual license and terms. Empty by default; no source is pre-approved.",
+  "sources": []
+}
