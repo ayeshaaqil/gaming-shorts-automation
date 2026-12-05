@@ -17,11 +17,12 @@ Cloud-first build for a rights-safe gaming Shorts/Reels workflow.
 - Google Trends RSS collector filtered for gaming-related topics.
 - Optional YouTube Data API most-popular gaming-category collector.
 - Research-only pipeline guard; it refuses publishing.
+- First cloud-runner clip-renderer module: FFmpeg 9:16 output, optional English edge-tts voiceover, basic SRT captions, thumbnail frame and metadata package (not yet connected to automated source intake).
 - Trend candidates saved as a 7-day GitHub Actions artifact.
 - Monday.com status notification step.
 
 ## Not live yet
-This repository is not yet a fully operational video factory. It does not currently discover and verify reusable gameplay rights, download footage, detect highlights, render clips, generate TTS/captions/thumbnails, store media in cloud storage, or upload to social platforms. Social trend APIs and platform OAuth/upload adapters remain to be built and tested.
+This repository is not yet a fully operational video factory. It does not currently discover and verify reusable gameplay rights, download footage, detect highlights, automatically write AI narration, create animated word-by-word captions, store media in durable cloud storage, or upload to social platforms. A manual-input renderer scaffold exists but is not yet wired into the scheduled pipeline. Social trend APIs and platform OAuth/upload adapters remain to be built and tested.
 
 ## Safety
 - Publicly viewable gameplay is not automatically reusable.
