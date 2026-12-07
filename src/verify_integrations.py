@@ -9,6 +9,7 @@ import os
 import sys
 import urllib.parse
 import urllib.request
+import urllib.error
 
 
 GRAPH = "https://graph.facebook.com/v27.0"
@@ -28,6 +29,7 @@ def check_youtube() -> bool:
     if not all(os.getenv(k) for k in required):
         print("YouTube: SKIPPED — one or more OAuth secrets are missing.")
         return False
+    stage = "Google refresh-token exchange"
     try:
         token = request_json(GOOGLE_TOKEN, {
             "client_id": os.environ["YOUTUBE_CLIENT_ID"],
@@ -39,6 +41,7 @@ def check_youtube() -> bool:
         if not access_token:
             print("YouTube: FAIL — Google did not return an access token.")
             return False
+        stage = "YouTube channel lookup"
         result = request_json(
             f"{YOUTUBE_API}/channels?part=id,snippet&mine=true",
             headers={"Authorization": f"Bearer {access_token}"},
@@ -49,8 +52,16 @@ def check_youtube() -> bool:
             return False
         print("YouTube: PASS — refresh token accepted; channel access confirmed.")
         return True
+    except urllib.error.HTTPError as exc:
+        try:
+            payload = json.loads(exc.read().decode("utf-8"))
+            detail = payload.get("error_description") or payload.get("error", {}).get("message") or payload.get("error")
+        except Exception:
+            detail = "No safe error detail returned."
+        print(f"YouTube: FAIL — {stage} returned HTTP {exc.code}: {str(detail)[:220]}")
+        return False
     except Exception as exc:
-        print(f"YouTube: FAIL — {type(exc).__name__}: {str(exc)[:240]}")
+        print(f"YouTube: FAIL — {stage}: {type(exc).__name__}: {str(exc)[:180]}")
         return False
 
 
